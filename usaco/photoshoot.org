@@ -1,0 +1,12 @@
+#+TITLE: USACO :: Photoshoot
+[[file:../log.org::*USACO :: Photoshoot][log entry]] | [[file:photoshoot.cpp][solution]]
+
+* Explanation
+The important thing to note is that reversing some even-length prefix reverses the parity of indices of every element in the prefix. We can iterate backwards from the end of the sequence, seeking "aligned" and "misaligned" pairs. Aligned means G is in the even spot, and misaligned means it’s not (given the prior flips, we can track this in a flip counter). This means we only care about pairs where the two elements are different (HG and GH).
+
+* Insight
+
+* Cue
+
+* Mistake
+Led myself down the wrong path - trying to "overoptimize." Greedy approach from the back here works since the only way to get some misaligned pair in the right orientation is to flip the entire prefix ending with it, and we can just apply this to every pair to get the max number.
