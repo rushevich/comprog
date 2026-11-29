@@ -27,7 +27,7 @@ auto gen_num() {
 }
 
 int main() {
-    auto sorted_data = [] {
+    auto sorted_data_even = [] {
         std::vector<int> arr;
         int count { 50 };
         while (count--) {
@@ -36,11 +36,30 @@ int main() {
         std::sort(begin(arr), end(arr));
         return arr;
     }();
-    std::cout << std::format("{}\n", sorted_data);
+    std::cout << std::format("{}\n", sorted_data_even);
     DataDescriber<0, 100> desc;
-    for (int val : sorted_data) {
+    for (int val : sorted_data_even) {
         desc.update(val);
     }
     std::cout << std::format("mean: {}, median: {}\n", desc.mean(), desc.median());
-    std::cout << std::format("actual median: {}\n", (sorted_data[23] + sorted_data[24]) / 2.0);
+    std::cout << std::format("actual median: {}\n",
+                             (sorted_data_even[23] + sorted_data_even[24]) / 2.0);
+
+    auto sorted_data_odd = [] {
+        std::vector<int> arr;
+        int count { 75 };
+        while (count--) {
+            arr.push_back(gen_num<0, 100>());
+        }
+        std::sort(begin(arr), end(arr));
+        return arr;
+    }();
+
+    std::cout << std::format("{}\n", sorted_data_odd);
+    DataDescriber<0, 100> desc2;
+    for (int val : sorted_data_odd) {
+        desc2.update(val);
+    }
+    std::cout << std::format("mean: {}, median: {}\n", desc2.mean(), desc2.median());
+    std::cout << std::format("actual median: {}\n", sorted_data_odd[36]);
 }

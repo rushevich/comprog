@@ -1,48 +1,80 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define USE_FILE
+using ll = long long;
+#define all(x) begin((x)), end((x))
+#define sci(x) static_cast<int>((x))
+
+void open_file(string name, bool usaco = false) {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
+}
+
+void solve();
+
+static auto NAMES = [] {
+    auto arr = vector<string> { "Bessie", "Buttercup", "Belinda", "Beatrice",
+                                "Bella",  "Blue",      "Betsy",   "Sue" };
+    sort(all(arr));
+    return arr;
+}();
+
+static auto INDICES = [] {
+    map<string, int> map;
+    for (int i {}; i < size(NAMES); ++i) {
+        map[NAMES[i]] = i;
+    }
+    return map;
+}();
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-#ifdef USE_FILE
-    freopen("lineup.in", "r", stdin);
-    freopen("lineup.out", "w", stdout);
-#endif
-    array<string, 8> cows{"Bessie", "Buttercup", "Belinda", "Beatrice", "Bella", "Blue", "Betsy", "Sue"};
-    sort(cows.begin(), cows.end());
-    unordered_map<string, int> cowToI;
-    for (int i{}; i < 8; ++i) { cowToI.emplace(cows[i], i); }
-    int nRules{};
-    cin >> nRules;
-    struct Rule {
-        int cowA{};
-        int cowB{};
-    };
-    vector<Rule> rules(nRules);
-    for (auto& r : rules) {
-        string cowA, cowB, dummy;
-        cin >> cowA >> dummy >> dummy >> dummy >> dummy >> cowB;
-        r.cowA = cowToI[cowA];
-        r.cowB = cowToI[cowB];
+    open_file("lineup", true);
+    solve();
+}
+
+void solve() {
+    int nC {};
+    cin >> nC;
+    map<int, vector<int>> neighbors_of;
+    while (nC--) {
+        string first, second, token;
+        cin >> first >> token >> token >> token >> token >> second;
+        const int first_i = INDICES[first];
+        const int second_i = INDICES[second];
+        neighbors_of[first_i].push_back(second_i);
+        neighbors_of[second_i].push_back(first_i);
     }
-    string order{"01234567"};
-    vector<string> results;
-    do {
-        bool good{true};
-        for (const auto& [cowA, cowB] : rules) {
-            const int aPos = order.find('0' + cowA);
-            const int bPos = order.find('0' + cowB);
-            if (abs(aPos - bPos) != 1) {
-                good = false;
-                break;
+
+    vector<string> ordering;
+    vector<bool> placed(size(NAMES));
+    for (int c {}; c < size(NAMES); ++c) {
+        /* We only place cows that have neighbor count <= 1 because cows with 2 neighbors have to be
+         * placed between 2 cows, whereas with 1 or less neighbors, we can simply place them */
+        if (!placed[c] && size(neighbors_of[c]) <= 1) {
+            ordering.push_back(NAMES[c]);
+            placed[c] = true;
+
+            if (size(neighbors_of[c]) == 0)
+                continue;
+
+            int prev { c };
+            int next { neighbors_of[c][0] };
+            while (size(neighbors_of[next]) == 2) {
+                ordering.push_back(NAMES[next]);
+                placed[next] = true;
+
+                int temp = next;
+                next
+                    = neighbors_of[next][0] == prev ? neighbors_of[next][1] : neighbors_of[next][0];
+                prev = temp;
             }
+            ordering.push_back(NAMES[next]);
+            placed[next] = true;
         }
-        if (good) { break; }
-    } while (next_permutation(order.begin(), order.end()));
-    for (char c : order) {
-        int i = c - '0';
-        cout << cows[i] << '\n';
     }
-    return 0;
+    for (const auto& cow : ordering) {
+        std::cout << cow << '\n';
+    }
 }

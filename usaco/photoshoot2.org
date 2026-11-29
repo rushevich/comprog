@@ -1,0 +1,11 @@
+#+TITLE: USACO :: Photoshoot 2
+[[file:../log.org::*USACO :: Photoshoot 2][log entry]] | [[file:photoshoot2.cpp][solution]]
+
+* Explanation
+Fill in when you repeat this.
+
+* Insight
+
+* Cue
+
+* Mistake

@@ -5,29 +5,38 @@
 # Patterns that transfer between problems go in notes/techniques.org.
 
 ** USACO :: Shell Game                                                 :observation:
-SCHEDULED: <2026-11-22 Sun>
+SCHEDULED: <2026-12-22 Tue>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:
 :FELT:
 :END:
+:LOGBOOK:
+- Rescheduled from "[2026-11-22 Sun]" on [2026-11-22 Sun 18:39]
+:END:
 [[file:usaco/shellgame.org][notes]] | [[file:usaco/shellgame.cpp][code]]
 
-** USACO :: Promotion Counting                                         :observation:
-SCHEDULED: <2026-11-23 Mon>
+** DONE USACO :: Promotion Counting                              :observation:
+CLOSED: [2026-11-23 Mon 22:08] SCHEDULED: <2026-11-23 Mon>
 :PROPERTIES:
 :RESULT:
 :TIME:
 :FELT:
 :END:
+:LOGBOOK:
+- State "DONE"       from              [2026-11-23 Mon 22:08]
+:END:
 [[file:usaco/promotion.org][notes]] | [[file:usaco/promotion.cpp][code]]
 
 ** USACO :: Mowing                                                     :impl:
-SCHEDULED: <2026-11-24 Tue>
+SCHEDULED: <2026-12-02 Wed>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:
 :FELT:
+:END:
+:LOGBOOK:
+- Rescheduled from "[2026-11-24 Tue]" on [2026-11-25 Wed 15:25]
 :END:
 [[file:usaco/mowing.org][notes]] | [[file:usaco/mowing.cpp][code]]
 
@@ -50,23 +59,29 @@ SCHEDULED: <2026-11-24 Tue>
 - Insight :: Check for disjointness on each genome between plain and spotted
 
 ** USACO :: Triangles                                                  :observation:topic:
-SCHEDULED: <2026-11-22 Sun>
+SCHEDULED: <2026-12-25 Fri>
 :PROPERTIES:
 :RESULT:   editorial
 :TIME:     20mm
 :FELT:     2
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-11-24 Tue]" on [2026-11-25 Wed 15:43]
+- Rescheduled from "[2026-11-22 Sun]" on [2026-11-22 Sun 17:03]
 - Rescheduled from "[2026-11-14 Sat]" on [2026-11-17 Tue 23:53]
 :END:
 [[file:usaco/triangles.org][notes]] | [[file:usaco/triangles.cpp][code]]
 
 ** USACO :: Cows Cross Road 2                                          :impl:topic:
-SCHEDULED: <2026-11-25 Wed>
+SCHEDULED: <2026-12-26 Sat>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:     30m
 :FELT:     3
+:END:
+:LOGBOOK:
+- Rescheduled from "[2026-11-26 Thu]" on [2026-11-26 Thu 19:27]
+- Rescheduled from "[2026-11-25 Wed]" on [2026-11-25 Wed 14:44]
 :END:
 [[file:usaco/crossroad2.org][notes]] | [[file:usaco/crossroad2.cpp][code]]
 
@@ -92,23 +107,29 @@ SCHEDULED: <2026-12-03 Thu>
 - Insight :: Just cow genomics bronze but instead you check 3 long strings
 
 ** USACO :: Bull in a China Shop                                       :impl:complete_search:
-SCHEDULED: <2026-11-22 Sun>
+SCHEDULED: <2026-11-27 Fri>
 :PROPERTIES:
 :RESULT:   guided
 :TIME:     60m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-11-26 Thu]" on [2026-11-26 Thu 20:24]
+- Rescheduled from "[2026-11-25 Wed]" on [2026-11-25 Wed 14:44]
+- Rescheduled from "[2026-11-22 Sun]" on [2026-11-22 Sun 17:03]
 - Rescheduled from "[2026-11-15 Sun]" on [2026-11-17 Tue 23:53]
 :END:
 [[file:usaco/chinabull.org][notes]] | [[file:usaco/chinabull.cpp][code]]
 
 ** USACO :: Load Balancing Silver                                      :technique:complete_search:
-SCHEDULED: <2026-11-26 Thu>
+SCHEDULED: <2026-12-10 Thu>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:     60m
 :FELT:     3
+:END:
+:LOGBOOK:
+- Rescheduled from "[2026-11-26 Thu]" on [2026-11-26 Thu 20:23]
 :END:
 [[file:usaco/balancingsilver.org][notes]] | [[file:usaco/balancingsilver.cpp][code]]
 
@@ -149,35 +170,40 @@ SCHEDULED: <2026-11-29 Sun>
 [[file:cses/beautifulpermutation.org][notes]] | [[file:cses/beautifulpermutation.cpp][code]]
 
 ** CF :: Three Logos                                                   :impl:complete_search:
-SCHEDULED: <2026-11-22 Sun>
+SCHEDULED: <2026-12-06 Sun>
 :PROPERTIES:
 :RESULT:   guided
 :TIME:     60+m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-11-22 Sun]" on [2026-11-22 Sun 18:13]
 - Rescheduled from "[2026-11-16 Mon]" on [2026-11-17 Tue 23:53]
 :END:
 [[file:cf/threelogos.org][notes]] | [[file:cf/threelogos.cpp][code]]
 
 ** CF :: 1130 Div 2 - Swap for k-th Largest Prefix MEX                 :impl:complete_search:
-SCHEDULED: <2026-11-23 Mon>
+SCHEDULED: <2026-12-07 Mon>
 :PROPERTIES:
 :RESULT:   upsolved
 :TIME:     60m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-11-23 Mon]" on [2026-11-23 Mon 22:29]
 - Rescheduled from "[2026-11-20 Fri]" on [2026-11-20 Fri 15:28]
 :END:
-[[file:cf/kthprefixmex.org][notes]]
+[[file:cf/kthprefixmex.org][notes]] | [[file:cf/maximizemex.cpp][code]]
 
 ** CF :: 1130 Div 2 - Frog Jumps on 2xN Grid                           :observation:
-SCHEDULED: <2026-11-21 Sat>
+SCHEDULED: <2026-12-21 Mon>
 :PROPERTIES:
 :RESULT:   upsolved
 :TIME:     30m
 :FELT:     3
+:END:
+:LOGBOOK:
+- Rescheduled from "[2026-11-21 Sat]" on [2026-11-21 Sat 19:14]
 :END:
 [[file:cf/frogjumps.org][notes]]
 
@@ -222,13 +248,45 @@ SCHEDULED: <2026-12-02 Wed>
 [[file:usaco/outofplace.org][notes]] | [[file:usaco/outofplace.cpp][code]]
 
 ** USACO :: Astral Superposition                                       :observation:greedy:
-SCHEDULED: <2026-11-21 Sat>
+SCHEDULED: <2026-12-05 Sat>
 :PROPERTIES:
 :RESULT:   editorial
 :TIME:
 :FELT:
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-11-21 Sat]" on [2026-11-21 Sat 21:01]
 - Rescheduled from "[2026-11-18 Wed]" on [2026-11-17 Tue 10:29]
 :END:
 [[file:usaco/astral.org][notes]] | [[file:usaco/astral.cpp][code]]
+** USACO :: Milk Factory                                              :observation:graphs:
+SCHEDULED: <2026-12-09 Wed>
+:LOGBOOK:
+- Rescheduled from "[2026-11-24 Tue]" on [2026-11-25 Wed 15:58]
+- Rescheduled from "[2026-11-29 Sun]" on [2026-11-22 Sun 19:52]
+:END:
+:PROPERTIES:
+:RESULT:editorial
+:TIME:     30m
+:FELT:4
+:END:
+[[file:usaco/milkfactory.org][notes]] | [[file:usaco/milkfactory.cpp][code]]
+** USACO :: Hoofball                                                  :edge:graphs:
+SCHEDULED: <2026-11-30 Mon>
+:PROPERTIES:
+:RESULT:almost
+:TIME:     30m
+:FELT:2
+:END:
+[[file:usaco/hoofball.org][notes]] | [[file:usaco/hoofball.cpp][code]]
+** USACO :: Photoshoot 2                                              :observation:adhoc:
+CHEDULED: <2026-12-01 Tue>
+:LOGBOOK:
+- Rescheduled from "[2026-11-30 Mon]" on [2026-11-22 Sun 23:59]
+:END:
+:PROPERTIES:
+:RESULT:editorial
+:TIME:     60m
+:FELT:4
+:END:
+[[file:usaco/photoshoot2.org][notes]] | [[file:usaco/photoshoot2.cpp][code]]

@@ -1,38 +1,63 @@
 #include <bits/stdc++.h>
+#include <cassert>
 using namespace std;
 
-#define GET_IO(s)                                                                                                      \
-    ifstream in{string{(s)} + ".in"};                                                                                  \
-    ofstream out{string{(s)} + ".out"};
+using ll = long long;
+#define all(x) begin((x)), end((x))
+#define sci(x) static_cast<int>((x))
+
+void open_file(string name, bool usaco = false) {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
+}
+
+void solve();
+
+void update(pair<int, int>& pos, char ch) {
+    switch (ch) {
+    case 'N':
+        ++pos.second;
+        break;
+    case 'S':
+        --pos.second;
+        break;
+    case 'E':
+        ++pos.first;
+        break;
+    case 'W':
+        --pos.first;
+        break;
+    default:
+        assert(false);
+    }
+}
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    GET_IO("mowing");
+    open_file("mowing", true);
 
-    int N{};
-    in >> N;
-    int result{INT_MAX};
-    int t{};
-    pair<int, int> current;
-    std::map<pair<int, int>, int> visited; // pos -> last time visited
-    visited[{0, 0}] = 0;
-    for (int i{}; i < N; ++i) {
-        char dir{};
-        int d{};
-        in >> dir >> d;
-        for (int j{}; j < d; ++j) {
-            t++;
-            switch (dir) {
-            case 'N': current.second++; break;
-            case 'E': current.first++; break;
-            case 'S': current.second--; break;
-            case 'W': current.first--; break;
+    int N {};
+    cin >> N;
+
+    pair<int, int> pos;
+    map<pair<int, int>, int> last_visited;
+    int x { INT_MAX };
+    int t {};
+    for (int i {}; i < N; ++i) {
+        char d {};
+        int off {};
+        cin >> d >> off;
+        for (int s {}; s < off; ++t, ++s) {
+            update(pos, d);
+            auto it = last_visited.find(pos);
+            if (it != std::end(last_visited)) {
+                x = min(x, t - it->second);
             }
-            auto it = visited.find(current);
-            if (it != visited.end()) { result = min(result, t - it->second); }
-            visited[current] = t;
+            last_visited[pos] = t;
         }
     }
-    out << (result != INT_MAX ? result : -1) << '\n';
+    cout << (x == INT_MAX ? -1 : x) << '\n';
 }
+
+void solve() {}

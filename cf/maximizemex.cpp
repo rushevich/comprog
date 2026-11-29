@@ -10,34 +10,36 @@ void open_file(string name, bool usaco = false) {
     freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
 }
 
-template<typename T> void out_ans(T&& ans) {
-    if (ans.first == -1) {
-        cout << -1 << '\n';
-    } else {
-        cout << ans.first << ' ' << ans.second << '\n';
-    }
-}
-
-auto solve() -> pair<int, int>;
+void solve();
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    int t{};
-    cin >> t;
-    while (t--) out_ans(solve());
+    int nT {};
+    cin >> nT;
+    while (nT--) {
+        solve();
+    }
 }
 
-auto solve() -> pair<int, int> {
-    int n{}, k{};
+void solve() {
+    int n {}, k {};
     cin >> n >> k;
     vector<int> arr(n);
-    for (auto& num : arr) { cin >> num; };
-    if (k == 1) { return {-1, -1}; }
-    auto first_part_max = max_element(begin(arr), begin(arr) + n - k + 1);
-    auto second_part_min = min_element(begin(arr) + n - k + 1, end(arr));
-    if (*first_part_max > *second_part_min) {
-        return {first_part_max - begin(arr) + 1, second_part_min - begin(arr) + 1};
+    for (auto& a : arr) {
+        cin >> a;
     }
-    return {-1, -1};
+
+    if (k == 1) {
+        cout << -1 << '\n';
+        return;
+    }
+
+    auto max_first = max_element(begin(arr), begin(arr) + n - k + 1);
+    auto min_second = min_element(begin(arr) + n - k + 1, end(arr));
+    if (*max_first < *min_second) {
+        cout << -1 << '\n';
+    } else {
+        cout << max_first - begin(arr) + 1 << ' ' << min_second - begin(arr) + 1 << '\n';
+    }
 }

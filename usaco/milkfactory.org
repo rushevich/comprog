@@ -1,0 +1,13 @@
+#+TITLE: USACO :: Milk Factory
+[[file:../log.org::*USACO :: Milk Factory][log entry]] | [[file:milkfactory.cpp][solution]]
+
+* Explanation
+You can do a brute force solution which takes O(N^2) time, by DFSing from every node and adding to a frequency counter for every node that you visit. If there is a node that has a count of N-1 visits, that is the answer.
+
+Will write the actual proper approach when I revisit the problem.
+
+* Insight
+
+* Cue
+
+* Mistake

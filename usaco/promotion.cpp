@@ -1,25 +1,43 @@
 #include <bits/stdc++.h>
 using namespace std;
-int main() {
-  ios::sync_with_stdio(false);
-  cin.tie(nullptr);
-  ifstream in{"promote.in"};
-  ofstream out{"promote.out"};
-  array<pair<int, int>, 4> stats{};
-  int before{};
-  int after{};
-  for (auto &p : stats) {
-    in >> p.first;
-    before += p.first;
-    in >> p.second;
-    after += p.second;
-  }
-  array<int, 3> promotions{};
-  promotions[2] = stats[3].second - stats[3].first;
-  for (int i{2}; i > 0; --i) {
-    promotions[i - 1] = stats[i].second - stats[i].first + promotions[i];
-  }
-  for (auto p : promotions) {
-    out << p << '\n';
-  }
+
+using ll = long long;
+#define all(x) begin((x)), end((x))
+#define sci(x) static_cast<int>((x))
+
+void open_file(string name, bool usaco = false) {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
 }
+
+void solve();
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    open_file("promote", true);
+    struct Stats {
+        int before {};
+        int after {};
+    };
+
+    array<Stats, 4> promotion_stats {};
+    for (auto& stat : promotion_stats) {
+        cin >> stat.before >> stat.after;
+    }
+
+    /* final stat = initial stat + promotions coming in - promotions going out */
+    /* -> promotions coming in = final stat - initial stat + promotions going out */
+    array<int, 3> proms_count {};
+    proms_count[2] = promotion_stats[3].after - promotion_stats[3].before;
+    for (int i { 1 }; i >= 0; --i) {
+        proms_count[i]
+            = promotion_stats[i + 1].after - promotion_stats[i + 1].before + proms_count[i + 1];
+    }
+
+    for (int c : proms_count) {
+        cout << c << '\n';
+    }
+}
+
+void solve() {}

@@ -1,0 +1,11 @@
+#+TITLE: USACO :: Hoofball
+[[file:../log.org::*USACO :: Hoofball][log entry]] | [[file:hoofball.cpp][solution]]
+
+* Explanation
+Have to find all nodes that have no in degree, or nodes that have a loop with each other, and no other connections.
+
+* Insight
+
+* Cue
+
+* Mistake

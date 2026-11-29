@@ -1,53 +1,63 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define FILE
+using ll = long long;
+#define all(x) begin((x)), end((x))
+#define sci(x) static_cast<int>((x))
+
+void open_file(string name, bool usaco = false) {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
+}
+
+void solve();
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-#ifdef FILE
-    freopen("balancing.in", "r", stdin);
-    freopen("balancing.out", "w", stdout);
-#endif
-    int N{};
-    cin >> N;
-
-    struct Point {
-        int x{};
-        int y{};
+    open_file("balancing", true);
+    struct Points {
+        int x {};
+        int y {};
     };
-
-    set<int> xRays; // sorted
-    vector<Point> pts(N);
-    for (auto& p : pts) {
-        cin >> p.x >> p.y;
-        xRays.insert(p.x + 1);
+    int N {};
+    cin >> N;
+    set<int> xrays;
+    vector<Points> points(N);
+    for (auto& [px, py] : points) {
+        cin >> px >> py;
+        xrays.insert(px + 1);
     }
-    sort(pts.begin(), pts.end(), [](const auto& a, const auto& b) { return a.y < b.y; });
-    int M{INT_MAX};
-    for (auto a : xRays) {
-        array<int, 4> quadrants{};
-        // 0 1
-        // 2 3
-        for (const auto& [x, y] : pts) {
-            if (x < a) ++quadrants[0];
-            else ++quadrants[1];
+
+    sort(all(points), [](const auto& a, const auto& b) { return a.y < b.y; });
+    int M { INT_MAX };
+    for (int x : xrays) {
+        array<int, 4> counts {};
+        /* 0 1
+         * 2 3
+         */
+        for (const auto& [px, py] : points) {
+            if (px < x)
+                counts[0]++;
+            else
+                counts[1]++;
         }
-        int cowIdx{};
-        while (cowIdx < N) {
-            int curY{pts[cowIdx].y};
-            while (cowIdx < N && pts[cowIdx].y == curY) {
-                if (pts[cowIdx].x < a) {
-                    --quadrants[0];
-                    ++quadrants[2];
+        for (int i {}; i < N;) {
+            int cur_y { points[i].y };
+            while (i < N && cur_y == points[i].y) {
+                if (points[i].x < x) {
+                    --counts[0];
+                    ++counts[2];
                 } else {
-                    --quadrants[1];
-                    ++quadrants[3];
+                    --counts[1];
+                    ++counts[3];
                 }
-                ++cowIdx;
+                ++i;
             }
-            M = min(M, *max_element(quadrants.begin(), quadrants.end()));
+            M = min(M, *max_element(all(counts)));
         }
     }
     cout << M << '\n';
 }
+
+void solve() {}

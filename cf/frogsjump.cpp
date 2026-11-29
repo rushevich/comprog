@@ -1,0 +1,34 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+#define all(x) begin((x)), end((x))
+#define sci(x) static_cast<int>((x))
+
+void open_file(string name, bool usaco = false) {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
+}
+
+void solve();
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int numTests {};
+    cin >> numTests;
+    while (numTests--)
+        solve();
+}
+
+void solve() {
+    int n {};
+    cin >> n;
+    int count {};
+    for (int i {}; i < 2 * n; ++i) {
+        char c {};
+        cin >> c;
+        count += c == 'f';
+    }
+    std::cout << (count % 2 == 0 ? 0 : 1) << '\n';
+}
