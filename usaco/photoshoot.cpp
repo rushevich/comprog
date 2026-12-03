@@ -1,41 +1,40 @@
 #include <bits/stdc++.h>
-using namespace std;
 
 using ll = long long;
-#define all(x) begin((x)), end((x))
+#define all(x) std::begin((x)), std::end((x))
 #define sci(x) static_cast<int>((x))
 
-void open_file(string name, bool usaco = false) {
+void open_file(std::string name, bool usaco = false) {
     freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
     freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
 }
 
-void solve();
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int nChars{};
-    cin >> nChars;
-    string s;
-    cin >> s;
-    /* aligned = H G, misaligned = G H */
-
-    auto is_aligned = [](char a, char b, int flip_count) {
-        if (a == 'G') {
-            return flip_count % 2 != 0;
-        } else { /* b == 'G' */
-            return flip_count % 2 == 0;
-        }
-    };
-
-    int flips{};
-    for (int i{nChars - 1}; i >= 1; i -= 2) {
-        if (s[i] != s[i - 1]) {
-            flips += !is_aligned(s[i - 1], s[i], flips);
-        }
-    }
-    cout << flips << '\n';
+auto should_reverse(char l, char r, int n_reversals) -> bool {
+    if (l == r)
+        return false;
+    if (r == 'G' && n_reversals % 2 != 0)
+        return true;
+    if (l == 'G' && n_reversals % 2 == 0)
+        return true;
+    return false;
 }
 
-void solve() {}
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    int n_cows {};
+    std::cin >> n_cows;
+
+    std::string cows;
+    cows.reserve(n_cows);
+    std::cin >> cows;
+
+    int n_reversals {};
+    for (int i { n_cows - 1 }; i > 0; i -= 2) {
+        if (should_reverse(cows[i - 1], cows[i], n_reversals)) {
+            ++n_reversals;
+        }
+    }
+
+    std::cout << n_reversals << '\n';
+}

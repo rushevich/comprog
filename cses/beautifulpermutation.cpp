@@ -1,22 +1,34 @@
 #include <bits/stdc++.h>
 using namespace std;
-int maxNum{};
-vector<int> perm;
-vector<int> result;
+
+using ll = long long;
+#define all(x) begin((x)), end((x))
+#define sci(x) static_cast<int>((x))
+
+void open_file(string name, bool usaco = false) {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
+}
+std::vector<int> elements;
+std::vector<int> permutation;
 
 void solve() {
-    if (perm.empty()) {
-        for (int i : result) { cout << i << '\n'; }
-        exit(0);
-    }
-    for (int i{static_cast<int>(perm.size() - 1)}; i >= 0; --i) {
-        auto val = perm[i];
-        if (result.empty() || abs(val - result.back()) != 1) {
-            perm.erase(perm.begin() + i);
-            result.push_back(val);
-            solve();
-            perm.insert(perm.begin() + i, val);
-            result.pop_back();
+    if (elements.empty()) {
+        for (auto num : permutation) {
+            cout << num << ' ';
+        }
+        cout << '\n';
+        std::exit(0);
+    } else {
+        for (int i = std::size(elements) - 1; i >= 0; --i) {
+            const int num_at_i = elements[i];
+            if (permutation.empty() || std::abs(num_at_i - permutation.back()) > 1) {
+                elements.erase(std::begin(elements) + i);
+                permutation.push_back(num_at_i);
+                solve();
+                permutation.pop_back();
+                elements.insert(std::begin(elements) + i, num_at_i);
+            }
         }
     }
 }
@@ -24,17 +36,13 @@ void solve() {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-#ifdef USE_FILE
-    freopen("filename.in", "r", stdin);
-    freopen("filename.out", "w", stdout);
-#endif
-    cin >> maxNum;
-    if (maxNum == 1) {
-        cout << 1 << '\n';
-        return 0;
-    }
-    perm.resize(maxNum);
-    iota(perm.rbegin(), perm.rend(), 1);
+    int N {};
+    cin >> N;
+
+    elements.resize(N);
+    std::iota(std::rbegin(elements), std::rend(elements), 1);
+
+    permutation.reserve(N);
     solve();
-    cout << "NO SOLUTION" << '\n';
+    std::cout << "NO SOLUTION\n";
 }

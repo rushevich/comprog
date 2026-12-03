@@ -1,47 +1,47 @@
 #include <bits/stdc++.h>
-using namespace std;
 
 using ll = long long;
-#define all(x) begin((x)), end((x))
+#define all(x) std::begin((x)), std::end((x))
 #define sci(x) static_cast<int>((x))
 
-void open_file(string name, bool usaco = false) {
+void open_file(std::string name, bool usaco = false) {
     freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
     freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
 }
 
-void solve();
-
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int N {};
-    cin >> N;
-    vector<int> current(N);
-    vector<int> target(N);
-    for (auto& num : current) {
-        cin >> num;
-        --num;
-    }
-    for (auto& num : target) {
-        cin >> num;
-        --num;
-    }
-    int move_count {};
-    int front_i {};
-    vector<bool> moved(N);
-    for (int t : target) {
-        while (front_i < N && moved[current[front_i]])
-            ++front_i;
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
 
-        if (t == current[front_i]) {
-            ++front_i;
+    std::size_t n_cows {};
+    std::cin >> n_cows;
+
+    std::vector<int> cows(n_cows);
+    std::vector<int> desired_order(n_cows);
+    for (auto& cow : cows) {
+        std::cin >> cow;
+        --cow; /* 0-based indexing */
+    }
+
+    for (auto& cow : desired_order) {
+        std::cin >> cow;
+        --cow;
+    }
+
+    int move_count {};
+    std::vector<int> cow_moved(n_cows); /* cow_moved [c] = true -> cow c was moved */
+    std::size_t front {};
+
+    for (std::size_t i {}; i < n_cows; ++i) {
+        while (front < n_cows && cow_moved[cows[front]]) {
+            ++front;
+        }
+        if (cows[front] == desired_order[i]) {
+            ++front;
         } else {
-            moved[t] = true;
             ++move_count;
+            cow_moved[desired_order[i]] = 1;
         }
     }
-    cout << move_count << '\n';
+    std::cout << move_count << '\n';
 }
-
-void solve() {}

@@ -7,6 +7,6 @@ The important thing to note is that reversing some even-length prefix reverses t
 * Insight
 
 * Cue
-
+Even length prefixes behave in some very well-defined way when reducing the length of the prefix, starting from the back
 * Mistake
 Led myself down the wrong path - trying to "overoptimize." Greedy approach from the back here works since the only way to get some misaligned pair in the right orientation is to flip the entire prefix ending with it, and we can just apply this to every pair to get the max number.

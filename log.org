@@ -29,13 +29,14 @@ CLOSED: [2026-11-23 Mon 22:08] SCHEDULED: <2026-11-23 Mon>
 [[file:usaco/promotion.org][notes]] | [[file:usaco/promotion.cpp][code]]
 
 ** USACO :: Mowing                                                     :impl:
-SCHEDULED: <2026-12-02 Wed>
+SCHEDULED: <2026-12-16 Wed>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:
 :FELT:
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-02 Wed]" on [2026-12-02 Wed 21:51]
 - Rescheduled from "[2026-11-24 Tue]" on [2026-11-25 Wed 15:25]
 :END:
 [[file:usaco/mowing.org][notes]] | [[file:usaco/mowing.cpp][code]]
@@ -86,13 +87,14 @@ SCHEDULED: <2026-12-26 Sat>
 [[file:usaco/crossroad2.org][notes]] | [[file:usaco/crossroad2.cpp][code]]
 
 ** USACO :: Cow Guessing                                               :observation:topic:
-SCHEDULED: <2026-12-03 Thu>
+SCHEDULED: <2026-12-24 Thu>
 :PROPERTIES:
 :RESULT:   hint
 :TIME:     40m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-03 Thu]" on [2026-12-03 Thu 09:16]
 - Rescheduled from "[2026-11-19 Thu]" on [2026-11-19 Thu 16:34]
 :END:
 [[file:usaco/guessanimal.org][notes]] | [[file:usaco/guessanimal.cpp][code]]
@@ -107,13 +109,14 @@ SCHEDULED: <2026-12-03 Thu>
 - Insight :: Just cow genomics bronze but instead you check 3 long strings
 
 ** USACO :: Bull in a China Shop                                       :impl:complete_search:
-SCHEDULED: <2026-11-27 Fri>
+SCHEDULED: <2026-12-06 Sun>
 :PROPERTIES:
 :RESULT:   guided
 :TIME:     60m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-11-27 Fri]" on [2026-11-29 Sun 22:04]
 - Rescheduled from "[2026-11-26 Thu]" on [2026-11-26 Thu 20:24]
 - Rescheduled from "[2026-11-25 Wed]" on [2026-11-25 Wed 14:44]
 - Rescheduled from "[2026-11-22 Sun]" on [2026-11-22 Sun 17:03]
@@ -143,29 +146,41 @@ SCHEDULED: <2026-12-10 Thu>
 - Insight :: Easy permutation
 
 ** USACO :: Back and Forth                                             :clean:complete_search:
-SCHEDULED: <2026-11-27 Fri>
+SCHEDULED: <2026-12-04 Fri>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:     30m
 :FELT:     1
 :END:
+:LOGBOOK:
+- Rescheduled from "[2026-12-02 Wed]" on [2026-12-02 Wed 21:51]
+- Rescheduled from "[2026-11-27 Fri]" on [2026-11-29 Sun 22:05]
+:END:
 [[file:usaco/backandforth.org][notes]] | [[file:usaco/backandforth.cpp][code]]
 
 ** CCC :: Twenty Four                                                  :impl:complete_search:
-SCHEDULED: <2026-11-28 Sat>
+SCHEDULED: <2027-01-01 Fri>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:     60m
 :FELT:     2
 :END:
+:LOGBOOK:
+- Rescheduled from "[2026-11-30 Mon]" on [2026-12-01 Tue 13:13]
+- Rescheduled from "[2026-11-28 Sat]" on [2026-11-29 Sun 22:05]
+:END:
 [[file:ccc/twentyfour.org][notes]] | [[file:ccc/twentyfour.cpp][code]]
 
 ** CSES :: Beautiful Permutations 2                                    :impl:complete_search:
-SCHEDULED: <2026-11-29 Sun>
+SCHEDULED: <2027-01-01 Fri>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:     30m
 :FELT:     2
+:END:
+:LOGBOOK:
+- Rescheduled from "[2026-11-30 Mon]" on [2026-12-01 Tue 13:13]
+- Rescheduled from "[2026-11-29 Sun]" on [2026-11-29 Sun 22:08]
 :END:
 [[file:cses/beautifulpermutation.org][notes]] | [[file:cses/beautifulpermutation.cpp][code]]
 
@@ -235,13 +250,14 @@ SCHEDULED: <2026-12-21 Mon>
 - Insight :: You have to try considering some remembered value as occurring after every mark and then count the possible starts as a result, and see if the number coincides with the number of recalled values. If there are ~r~ recalled values, and some possible start is reachable from ~r~ recalled values, that means that this possible start is valid and all recalled values coincide with this.
 
 ** USACO :: Out of Place                                               :technique:greedy:
-SCHEDULED: <2026-12-02 Wed>
+SCHEDULED: <2026-12-05 Sat>
 :PROPERTIES:
 :RESULT:   editorial
 :TIME:     30m
 :FELT:     2
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-02 Wed]" on [2026-12-02 Wed 21:51]
 - Rescheduled from "[2026-11-18 Wed]" on [2026-11-18 Wed 09:36]
 - Rescheduled from "[2026-11-17 Tue]" on [2026-11-17 Tue 23:52]
 :END:
@@ -272,7 +288,11 @@ SCHEDULED: <2026-12-09 Wed>
 :END:
 [[file:usaco/milkfactory.org][notes]] | [[file:usaco/milkfactory.cpp][code]]
 ** USACO :: Hoofball                                                  :edge:graphs:
-SCHEDULED: <2026-11-30 Mon>
+SCHEDULED: <2026-12-09 Wed>
+:LOGBOOK:
+- Rescheduled from "[2026-12-02 Wed]" on [2026-12-02 Wed 21:51]
+- Rescheduled from "[2026-11-30 Mon]" on [2026-12-01 Tue 13:13]
+:END:
 :PROPERTIES:
 :RESULT:almost
 :TIME:     30m
@@ -280,8 +300,9 @@ SCHEDULED: <2026-11-30 Mon>
 :END:
 [[file:usaco/hoofball.org][notes]] | [[file:usaco/hoofball.cpp][code]]
 ** USACO :: Photoshoot 2                                              :observation:adhoc:
-CHEDULED: <2026-12-01 Tue>
+SCHEDULED: <2026-12-08 Tue>
 :LOGBOOK:
+- Rescheduled from "[2026-12-01 Tue]" on [2026-12-01 Tue 14:18]
 - Rescheduled from "[2026-11-30 Mon]" on [2026-11-22 Sun 23:59]
 :END:
 :PROPERTIES:
@@ -290,3 +311,28 @@ CHEDULED: <2026-12-01 Tue>
 :FELT:4
 :END:
 [[file:usaco/photoshoot2.org][notes]] | [[file:usaco/photoshoot2.cpp][code]]
+** USACO :: Photoshoot                                                :observation:greedy:
+SCHEDULED: <2027-01-03 Sun>
+:LOGBOOK:
+- Rescheduled from "[2026-12-03 Thu]" on [2026-12-03 Thu 09:15]
+- Rescheduled from "[2026-12-08 Tue]" on [2026-12-01 Tue 19:00]
+:END:
+:PROPERTIES:
+:RESULT:hint
+:TIME:     30m
+:FELT:3
+:END:
+[[file:usaco/photoshoot.org][notes]] | [[file:usaco/photoshoot.cpp][code]]
+** USACO :: Sleepy Cow Sorting                                        :observation:ad_hoc:
+SCHEDULED: <2026-12-17 Thu>
+:LOGBOOK:
+- Rescheduled from "[2026-12-03 Thu]" on [2026-12-03 Thu 09:08]
+- Rescheduled from "[2026-12-09 Wed]" on [2026-12-02 Wed 11:44]
+:END:
+:PROPERTIES:
+:RESULT:editorial
+:TIME:     30m
+:FELT:3
+:END:
+[[file:usaco/sleepy_sorting.org][notes]] | [[file:usaco/sleepy_sorting.cpp][code]]
+

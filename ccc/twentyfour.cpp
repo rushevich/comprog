@@ -1,78 +1,85 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int nHands{};
-constexpr int cardCount = 4;
-vector<int> results;
-using Hand = array<int, 4>;
-vector<Hand> hands;
-vector<int> currentPerm;
+using ll = long long;
+#define all(x) begin((x)), end((x))
+#define sci(x) static_cast<int>((x))
 
-// does x <op> y
-int doOp(int op, int x, int y) {
-    if (x == INT_MIN || y == INT_MIN) return INT_MIN;
+void open_file(string name, bool usaco = false) {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
+}
+
+int do_op(int a, int b, int op) {
+    if (a == INT_MIN || b == INT_MIN)
+        return INT_MIN;
     switch (op) {
-    case 0: return x + y; break;
-    case 1: return x - y; break;
-    case 2: return x * y; break;
+    case 0:
+        return a + b;
+    case 1:
+        return a - b;
+    case 2:
+        return a * b;
     case 3:
-        return (y != 0 && x % y == 0) ? x / y : INT_MIN; // sentinel.
-        break;
-    default: return INT_MIN;
+        return (b != 0 && a % b == 0) ? a / b : INT_MIN;
+    default:
+        throw std::logic_error("bad op.");
     }
 }
 
-void solve(const size_t handIdx) {
-    auto& curHand = hands[handIdx];
-    if (currentPerm.size() == 4) {
-        // try all combinations of operands
-        for (int op1{}; op1 < 4; ++op1) {
-            for (int op2{}; op2 < 4; ++op2) {
-                for (int op3{}; op3 < 4; ++op3) {
-                    // 2 possible forms :
-                    // - (((ab)c)d)
-                    // - ((ab)(cd))
-                    int result1{doOp(op1, currentPerm[0], currentPerm[1])};
-                    result1 = doOp(op2, result1, currentPerm[2]);
-                    result1 = doOp(op3, result1, currentPerm[3]);
-                    if (result1 != INT_MIN && result1 <= 24) { results[handIdx] = max(results[handIdx], result1); }
+void solve() {
+    std::array<int, 4> hand {};
+    for (auto& card : hand) {
+        std::cin >> card;
+    }
 
-                    int result2{doOp(op1, currentPerm[0], currentPerm[1])};
-                    int result2Intermediate{doOp(op2, currentPerm[2], currentPerm[3])};
-                    result2 = doOp(op3, result2, result2Intermediate);
-                    if (result2 != INT_MIN && result2 <= 24) { results[handIdx] = max(results[handIdx], result2); }
+    std::vector<int> perm;
+    std::vector<int> used(4, 0);
+    perm.reserve(4);
+    int max_val {};
+    auto find_max_val = [&perm, &hand, &used, &max_val](this auto& self) -> void {
+        if (std::size(perm) == 4) {
+            for (int op1 {}; op1 < 4; ++op1) {
+                for (int op2 {}; op2 < 4; ++op2) {
+                    for (int op3 {}; op3 < 4; ++op3) {
+                        int left_val = do_op(perm[0], perm[1], op1);
+                        int right_val = do_op(perm[2], perm[3], op2);
+                        int total = do_op(left_val, right_val, op3);
+                        if (total != INT_MIN && total <= 24) {
+                            max_val = std::max(max_val, total);
+                        }
+                        left_val = do_op(perm[0], perm[1], op1);
+                        right_val = do_op(left_val, perm[2], op2);
+                        total = do_op(right_val, perm[3], op3);
+                        if (total != INT_MIN && total <= 24) {
+                            max_val = std::max(max_val, total);
+                        }
+                    }
                 }
             }
+        } else {
+            for (size_t i {}; i < 4; ++i) {
+                if (used[i])
+                    continue;
+                perm.push_back(hand[i]);
+                used[i] = 1;
+                self();
+                used[i] = 0;
+                perm.pop_back();
+            }
         }
-    } else {
-        for (int i{}; i < cardCount; ++i) {
-            const int val = curHand[i];
-            if (val == -1) continue; // skip already-visited values
-            curHand[i] = -1;
-            currentPerm.push_back(val);
-            solve(handIdx);
-            curHand[i] = val;
-            currentPerm.pop_back();
-        }
-    }
+    };
+    find_max_val();
+    cout << max_val << '\n';
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-#ifdef USE_FILE
-    freopen("filename.in", "r", stdin);
-    freopen("filename.out", "w", stdout);
-#endif
+    int nHands {};
     cin >> nHands;
-    results.resize(nHands);
-    std::memset(results.data(), -1, results.size() * sizeof(int));
 
-    hands.resize(nHands);
-    for (auto& h : hands) { cin >> h[0] >> h[1] >> h[2] >> h[3]; }
-
-    for (int i{}; i < nHands; ++i) {
-        solve(i);
-        cout << results[i] << '\n';
+    while (nHands--) {
+        solve();
     }
 }

@@ -1,0 +1,15 @@
+#+TITLE: USACO :: Sleepy Cow Sorting
+[[file:../log.org::*USACO :: Sleepy Cow Sorting][log entry]] | [[file:sleepy_sorting.cpp][solution]]
+
+* Explanation
+Look at the suffix of the array.
+The answer is the number of elements in the array - the length of the sorted suffix.
+
+* Insight
+With many cases, you can see that for the sorted suffix of length >= 1 (can’t have a 0-length suffix, or sorted suffix), you are able to position all of the elements at the front correctly around this suffix, one-by-one.
+
+* Cue
+No viable way / actual heuristic to reposition the elements properly at least without substantial extra effort.
+
+* Mistake
+Missed cue.
