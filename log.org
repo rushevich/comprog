@@ -335,4 +335,14 @@ SCHEDULED: <2026-12-17 Thu>
 :FELT:3
 :END:
 [[file:usaco/sleepy_sorting.org][notes]] | [[file:usaco/sleepy_sorting.cpp][code]]
-
+** USACO :: Diamond Collector (Silver)                                :impl:two_pointers:
+SCHEDULED: <2026-12-06 Sun>
+:LOGBOOK:
+- Rescheduled from "[2026-12-10 Thu]" on [2026-12-03 Thu 16:12]
+:END:
+:PROPERTIES:
+:RESULT:hint
+:TIME:     30m
+:FELT:3
+:END:
+[[file:usaco/diamond_collector.org][notes]] | [[file:usaco/diamond_collector.cpp][code]]
