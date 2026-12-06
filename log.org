@@ -146,13 +146,14 @@ SCHEDULED: <2026-12-10 Thu>
 - Insight :: Easy permutation
 
 ** USACO :: Back and Forth                                             :clean:complete_search:
-SCHEDULED: <2026-12-04 Fri>
+SCHEDULED: <2027-01-04 Mon>
 :PROPERTIES:
 :RESULT:   almost
 :TIME:     30m
 :FELT:     1
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-04 Fri]" on [2026-12-04 Fri 16:25]
 - Rescheduled from "[2026-12-02 Wed]" on [2026-12-02 Wed 21:51]
 - Rescheduled from "[2026-11-27 Fri]" on [2026-11-29 Sun 22:05]
 :END:

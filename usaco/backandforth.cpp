@@ -1,50 +1,60 @@
 #include <bits/stdc++.h>
-using namespace std;
 
-#define USE_FILE
-constexpr int nBuckets = 10;
+using ll = long long;
+#define sci(x) static_cast<int>((x))
 
-vector<int> firstBuckets(nBuckets);  // buckets @ the first barn
-vector<int> secondBuckets(nBuckets); // buckets @ the secodn barn
-unordered_set<int> possibleContained;
-constexpr int nDays = 5;
+auto open_file(std::string name, bool usaco = true) -> void {
+    freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
+    freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
+}
 
-// Monday -> 0
-// Tuesday -> 1
-// Wednesday -> 2
-// Thursday -> 3
-// Friday -> 4
-// next iter -> 5, measure
-// on odd # days, he takes from barn 1 and puts in barn 2
-// on even # days, he takes from barn 2 and puts in barn 1
-void solve(int day = 1, int milkStored = 1000) { // no milk is carried on Monday
+constexpr std::size_t N_buckets = 10;
+std::vector<int> first_buckets(N_buckets);
+std::vector<int> second_buckets(N_buckets);
+
+/* monday = 0, friday = 4 */
+/* odd days, take from barn 1, bring to barn 2 */
+/* 5 -> measure */
+
+std::unordered_set<int> readings;
+
+auto solve(int day = 1, int b1 = 1000, int b2 = 1000) -> void {
     if (day == 5) {
-        possibleContained.insert(milkStored);
+        readings.insert(b1);
         return;
     }
-    auto& takingFrom = day % 2 != 0 ? firstBuckets : secondBuckets;
-    auto& movingTo = day % 2 != 0 ? secondBuckets : firstBuckets;
-    for (int i{}; i < takingFrom.size(); ++i) {
-        const int bucket = takingFrom[i];
-        takingFrom.erase(takingFrom.begin() + i);
-        movingTo.push_back(bucket);
-        solve(day + 1, day % 2 != 0 ? milkStored - bucket : milkStored + bucket);
-        takingFrom.insert(takingFrom.begin() + i, bucket);
-        movingTo.pop_back();
+
+    if (day % 2 != 0) {
+        for (int i {}; i < std::size(first_buckets); ++i) {
+            const int chosen = first_buckets[i];
+            const int milk_taken = std::min(b1, chosen);
+            first_buckets.erase(std::begin(first_buckets) + i);
+            second_buckets.push_back(chosen);
+            solve(day + 1, b1 - milk_taken, b2 + milk_taken);
+            second_buckets.pop_back();
+            first_buckets.insert(std::begin(first_buckets) + i, chosen);
+        }
+    } else {
+        for (int i {}; i < std::size(second_buckets); ++i) {
+            const int chosen = second_buckets[i];
+            const int milk_taken = std::min(b2, chosen);
+            second_buckets.erase(std::begin(second_buckets) + i);
+            first_buckets.push_back(chosen);
+            solve(day + 1, b1 + milk_taken, b2 - milk_taken);
+            first_buckets.pop_back();
+            second_buckets.insert(std::begin(second_buckets) + i, chosen);
+        }
     }
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-#ifdef USE_FILE
-    freopen("backforth.in", "r", stdin);
-    freopen("backforth.out", "w", stdout);
-#endif
-    for (auto& f : firstBuckets) { cin >> f; }
-    for (auto& s : secondBuckets) { cin >> s; }
-    // after FJ carries a bucket from firstBarn --> secondBarn, that bucket now becomes available for secondBarn
-    // and vice versa
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    open_file("backforth");
+    std::for_each(std::begin(first_buckets), std::end(first_buckets),
+                  [](auto& m) { std::cin >> m; });
+    std::for_each(std::begin(second_buckets), std::end(second_buckets),
+                  [](auto& m) { std::cin >> m; });
     solve();
-    cout << possibleContained.size() << '\n';
+    std::cout << std::size(readings) << '\n';
 }
