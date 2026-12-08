@@ -109,13 +109,14 @@ SCHEDULED: <2026-12-24 Thu>
 - Insight :: Just cow genomics bronze but instead you check 3 long strings
 
 ** USACO :: Bull in a China Shop                                       :impl:complete_search:
-SCHEDULED: <2026-12-06 Sun>
+SCHEDULED: <2026-12-08 Tue>
 :PROPERTIES:
 :RESULT:   guided
 :TIME:     60m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-06 Sun]" on [2026-12-06 Sun 17:27]
 - Rescheduled from "[2026-11-27 Fri]" on [2026-11-29 Sun 22:04]
 - Rescheduled from "[2026-11-26 Thu]" on [2026-11-26 Thu 20:24]
 - Rescheduled from "[2026-11-25 Wed]" on [2026-11-25 Wed 14:44]
@@ -186,26 +187,28 @@ SCHEDULED: <2027-01-01 Fri>
 [[file:cses/beautifulpermutation.org][notes]] | [[file:cses/beautifulpermutation.cpp][code]]
 
 ** CF :: Three Logos                                                   :impl:complete_search:
-SCHEDULED: <2026-12-06 Sun>
+SCHEDULED: <2027-01-06 Wed>
 :PROPERTIES:
 :RESULT:   guided
 :TIME:     60+m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-06 Sun]" on [2026-12-06 Sun 17:56]
 - Rescheduled from "[2026-11-22 Sun]" on [2026-11-22 Sun 18:13]
 - Rescheduled from "[2026-11-16 Mon]" on [2026-11-17 Tue 23:53]
 :END:
 [[file:cf/threelogos.org][notes]] | [[file:cf/threelogos.cpp][code]]
 
 ** CF :: 1130 Div 2 - Swap for k-th Largest Prefix MEX                 :impl:complete_search:
-SCHEDULED: <2026-12-07 Mon>
+SCHEDULED: <2027-01-07 Thu>
 :PROPERTIES:
 :RESULT:   upsolved
 :TIME:     60m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-07 Mon]" on [2026-12-07 Mon 10:19]
 - Rescheduled from "[2026-11-23 Mon]" on [2026-11-23 Mon 22:29]
 - Rescheduled from "[2026-11-20 Fri]" on [2026-11-20 Fri 15:28]
 :END:
@@ -251,13 +254,14 @@ SCHEDULED: <2026-12-21 Mon>
 - Insight :: You have to try considering some remembered value as occurring after every mark and then count the possible starts as a result, and see if the number coincides with the number of recalled values. If there are ~r~ recalled values, and some possible start is reachable from ~r~ recalled values, that means that this possible start is valid and all recalled values coincide with this.
 
 ** USACO :: Out of Place                                               :technique:greedy:
-SCHEDULED: <2026-12-05 Sat>
+SCHEDULED: <2027-03-05 Fri>
 :PROPERTIES:
 :RESULT:   editorial
 :TIME:     30m
 :FELT:     2
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-05 Sat]" on [2026-12-05 Sat 23:05]
 - Rescheduled from "[2026-12-02 Wed]" on [2026-12-02 Wed 21:51]
 - Rescheduled from "[2026-11-18 Wed]" on [2026-11-18 Wed 09:36]
 - Rescheduled from "[2026-11-17 Tue]" on [2026-11-17 Tue 23:52]
@@ -265,13 +269,14 @@ SCHEDULED: <2026-12-05 Sat>
 [[file:usaco/outofplace.org][notes]] | [[file:usaco/outofplace.cpp][code]]
 
 ** USACO :: Astral Superposition                                       :observation:greedy:
-SCHEDULED: <2026-12-05 Sat>
+SCHEDULED: <2027-01-05 Tue>
 :PROPERTIES:
 :RESULT:   editorial
 :TIME:
 :FELT:
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-05 Sat]" on [2026-12-05 Sat 23:28]
 - Rescheduled from "[2026-11-21 Sat]" on [2026-11-21 Sat 21:01]
 - Rescheduled from "[2026-11-18 Wed]" on [2026-11-17 Tue 10:29]
 :END:
@@ -337,8 +342,9 @@ SCHEDULED: <2026-12-17 Thu>
 :END:
 [[file:usaco/sleepy_sorting.org][notes]] | [[file:usaco/sleepy_sorting.cpp][code]]
 ** USACO :: Diamond Collector (Silver)                                :impl:two_pointers:
-SCHEDULED: <2026-12-06 Sun>
+SCHEDULED: <2027-01-06 Wed>
 :LOGBOOK:
+- Rescheduled from "[2026-12-06 Sun]" on [2026-12-06 Sun 17:24]
 - Rescheduled from "[2026-12-10 Thu]" on [2026-12-03 Thu 16:12]
 :END:
 :PROPERTIES:
@@ -347,3 +353,14 @@ SCHEDULED: <2026-12-06 Sun>
 :FELT:3
 :END:
 [[file:usaco/diamond_collector.org][notes]] | [[file:usaco/diamond_collector.cpp][code]]
+** CF :: Maximum Median                                               :impl:greedy:binary_search:
+SCHEDULED: <2026-12-10 Thu>
+:LOGBOOK:
+- Rescheduled from "[2026-12-14 Mon]" on [2026-12-07 Mon 18:49]
+:END:
+:PROPERTIES:
+:RESULT:hint
+:TIME:     30m
+:FELT:3
+:END:
+[[file:cf/maximum_median.org][notes]] | [[file:cf/maximum_median.cpp][code]]

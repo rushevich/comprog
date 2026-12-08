@@ -12,55 +12,38 @@ void open_file(std::string name, bool usaco = true) {
 int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
+
     open_file("diamond");
 
-    std::size_t N {};
-    long long max_diff {};
-    std::cin >> N >> max_diff;
+    long long N_diamonds {}, max_diff {};
 
-    std::vector<long long> diamonds(N);
-    for (auto& d : diamonds) {
-        std::cin >> d;
-    }
+    std::cin >> N_diamonds >> max_diff;
 
-    /* 1, 5, 5, 9, 10, 12, 14 */
-    std::sort(std::begin(diamonds), std::end(diamonds));
-    std::size_t left {};
-    std::size_t right {};
+    const auto diamonds = [&N_diamonds] {
+        std::vector<long long> out(N_diamonds);
+        std::for_each(begin(out), end(out), [](auto& dia) { std::cin >> dia; });
+        std::sort(begin(out), end(out));
+        return out;
+    }();
 
-    std::vector<std::size_t> max_taken(N); /* max taken if starting from this diamond */
-    for (; left < N; ++left) {
-        while (right < N && diamonds[left] + max_diff >= diamonds[right])
+    std::vector<long long> can_take(N_diamonds);
+    std::size_t left {}, right {};
+    for (; left < N_diamonds; ++left) {
+        const auto diamond = diamonds[left];
+        while (right < N_diamonds && std::abs(diamonds[right] - diamond) <= max_diff)
             ++right;
-        max_taken[left] = right - left; /* now, right represents the first non-fitting diamond */
+        can_take[left] = right - left;
     }
 
-    /*
-     * intervals:
-     * 0 -> 0
-     * 1 -> 2
-     * 2 -> 2
-     * 3 -> 5
-     * 4 -> 5
-     * 5 -> 6
-     * 6 -> 6
-     */
-    /*
-     * we need some way to quickly fetch the best we can get at some index and higher
-     * we can call this max_case_after
-     * we can compute this by iterating from the back, since the only information that
-     * max_case_after needs is the case max before it, and luckily we have a base case at this end
-     * of max_case_after[n] = 0
-     */
-    std::vector<std::size_t> max_case_after(N + 1); /* last element is padding / base case */
-    for (int i = N - 1; i >= 0; --i) {
-        max_case_after[i] = std::max(max_taken[i], max_case_after[i + 1]);
+    std::vector<long long> max_taken_after(N_diamonds + 1);
+    for (std::ptrdiff_t i { N_diamonds - 1 }; i >= 0; --i) {
+        max_taken_after[i] = std::max(max_taken_after[i + 1], can_take[i]);
     }
 
-    std::size_t max_total {};
-    for (std::size_t left {}; left < N; ++left) {
-        max_total = std::max(max_total, max_taken[left] + max_case_after[left + max_taken[left]]);
+    long long total_taken {};
+    for (std::size_t i {}; i < N_diamonds; ++i) {
+        total_taken = std::max(total_taken, can_take[i] + max_taken_after[i + can_take[i]]);
     }
 
-    std::cout << max_total << '\n';
+    std::cout << total_taken << '\n';
 }

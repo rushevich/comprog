@@ -1,72 +1,77 @@
 #include <bits/stdc++.h>
-using namespace std;
 
 using ll = long long;
-#define all(x) begin((x)), end((x))
+#define all(x) std::begin((x)), std::end((x))
 #define sci(x) static_cast<int>((x))
 
-void open_file(string name, bool usaco = false) {
+void open_file(std::string name, bool usaco = true) {
     freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
     freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
 }
 
-void solve();
+constexpr auto white = 'W';
+constexpr auto grey = 'G';
+constexpr auto black = 'B';
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int nT {};
-    cin >> nT;
-    while (nT--) {
-        solve();
+auto solve() -> int {
+    int N {}, dx {}, dy {};
+    std::cin >> N >> dx >> dy;
+
+    std::vector<std::vector<int>> has_star(N, std::vector<int>(N));
+    std::vector<std::string> grid(N, std::string(N, ' '));
+
+    for (auto& row : grid) {
+        std::cin >> row;
     }
+
+    for (int y {}; y < N; ++y) {
+        for (int x {}; x < N; ++x) {
+            if (grid[y][x] != black) {
+                continue;
+            }
+            const int ny = y - dy;
+            const int nx = x - dx;
+            if (nx < 0 || ny < 0) {
+                return -1;
+            }
+            has_star[y][x] = has_star[ny][nx] = true;
+        }
+    }
+
+    for (int y {}; y < N; ++y) {
+        for (int x {}; x < N; ++x) {
+            if (grid[y][x] == black) {
+                continue;
+            }
+            const int ny = y - dy;
+            const int nx = x - dx;
+            if (grid[y][x] == grey) {
+                if (has_star[y][x] || (ny >= 0 && nx >= 0 && has_star[ny][nx])) {
+                    continue;
+                }
+                has_star[y][x] = true;
+            } else if (grid[y][x] == white) {
+                if (has_star[y][x]) {
+                    return -1;
+                }
+            }
+        }
+    }
+
+    int result {};
+    std::for_each(begin(has_star), end(has_star), [&result](const auto& row) {
+        result += std::accumulate(begin(row), end(row), 0, std::plus<> {});
+    });
+    return result;
 }
 
-constexpr auto black = 'B';
-constexpr auto grey = 'G';
-constexpr auto white = 'W';
-void solve() {
-    int N {};
-    cin >> N;
-    int dC {}, dR {};
-    cin >> dC >> dR;
-    vector<string> grid(N);
-    for (auto& row : grid)
-        cin >> row;
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    std::size_t nt {};
+    std::cin >> nt;
 
-    vector<vector<bool>> has_star(N, vector<bool>(N));
-    for (int r {}; r < N; ++r) {
-        for (int c {}; c < N; ++c) {
-            const auto pix = grid[r][c];
-            if (pix != black)
-                continue;
-            if (c - dC < 0 || r - dR < 0) {
-                cout << -1 << '\n';
-                return;
-            }
-            has_star[r][c] = has_star[r - dR][c - dC] = true;
-        }
+    while (nt--) {
+        std::cout << solve() << '\n';
     }
-
-    for (int r {}; r < N; ++r) {
-        for (int c {}; c < N; ++c) {
-            const char pix = grid[r][c];
-            if (pix == white) {
-                if (!has_star[r][c])
-                    continue;
-                cout << -1 << '\n';
-                return;
-            } else if (pix == grey) {
-                if (has_star[r][c])
-                    continue;
-                if (c - dC >= 0 && r - dR >= 0 && has_star[r - dR][c - dC])
-                    continue;
-                has_star[r][c] = true;
-            }
-        }
-    }
-    int star_count {};
-    for_each(all(has_star),
-             [&star_count](const auto& row) { star_count += count(all(row), true); });
-    cout << star_count << '\n';
 }

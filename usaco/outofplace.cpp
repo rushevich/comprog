@@ -1,30 +1,38 @@
 #include <bits/stdc++.h>
-using namespace std;
 
 using ll = long long;
-#define all(x) begin((x)), end((x))
+#define all(x) std::begin((x)), std::end((x))
 #define sci(x) static_cast<int>((x))
 
-void open_file(string name, bool usaco = false) {
+template <typename Range, typename UnaryFunc> void for_each_r(Range& r, UnaryFunc f) {
+    for (auto it = begin(r); it != end(r); ++it) {
+        f(*it);
+    }
+}
+
+void open_file(std::string name, bool usaco = true) {
     freopen((name + (usaco ? ".in" : "")).c_str(), "r", stdin);
     freopen((name + (usaco ? ".out" : "")).c_str(), "w", stdout);
 }
 
-void solve();
-
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    open_file("outofplace", true);
-    int nCows{};
-    cin >> nCows;
-    vector<int> cows(nCows);
-    for (auto& cow : cows) { cin >> cow; }
-    vector<int> sortedCows(cows);
-    sort(all(sortedCows));
-    int diffs{};
-    for (int i{}; i < nCows; ++i) { diffs += sortedCows[i] != cows[i]; }
-    cout << diffs - 1 << '\n';
-}
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    open_file("outofplace");
 
-void solve() {}
+    std::size_t N {};
+    std::cin >> N;
+
+    std::vector<int> cows(N);
+    for_each_r(cows, [](auto& c) { std::cin >> c; });
+
+    std::vector<int> sorted_cows { cows };
+    std::sort(begin(sorted_cows), end(sorted_cows));
+
+    int diff_count {};
+    for (std::size_t i {}; i < N; ++i) {
+        diff_count += cows[i] != sorted_cows[i];
+    }
+
+    std::cout << diff_count - 1 << '\n';
+}
