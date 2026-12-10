@@ -109,13 +109,14 @@ SCHEDULED: <2026-12-24 Thu>
 - Insight :: Just cow genomics bronze but instead you check 3 long strings
 
 ** USACO :: Bull in a China Shop                                       :impl:complete_search:
-SCHEDULED: <2026-12-08 Tue>
+SCHEDULED: <2026-12-09 Wed>
 :PROPERTIES:
 :RESULT:   guided
 :TIME:     60m
 :FELT:     4
 :END:
 :LOGBOOK:
+- Rescheduled from "[2026-12-08 Tue]" on [2026-12-08 Tue 09:22]
 - Rescheduled from "[2026-12-06 Sun]" on [2026-12-06 Sun 17:27]
 - Rescheduled from "[2026-11-27 Fri]" on [2026-11-29 Sun 22:04]
 - Rescheduled from "[2026-11-26 Thu]" on [2026-11-26 Thu 20:24]
@@ -306,8 +307,9 @@ SCHEDULED: <2026-12-09 Wed>
 :END:
 [[file:usaco/hoofball.org][notes]] | [[file:usaco/hoofball.cpp][code]]
 ** USACO :: Photoshoot 2                                              :observation:adhoc:
-SCHEDULED: <2026-12-08 Tue>
+SCHEDULED: <2026-12-29 Tue>
 :LOGBOOK:
+- Rescheduled from "[2026-12-08 Tue]" on [2026-12-08 Tue 09:21]
 - Rescheduled from "[2026-12-01 Tue]" on [2026-12-01 Tue 14:18]
 - Rescheduled from "[2026-11-30 Mon]" on [2026-11-22 Sun 23:59]
 :END:
@@ -364,3 +366,14 @@ SCHEDULED: <2026-12-10 Thu>
 :FELT:3
 :END:
 [[file:cf/maximum_median.org][notes]] | [[file:cf/maximum_median.cpp][code]]
+** CF :: Magic Ship                                                   :impl:binary_searcht:
+SCHEDULED: <2026-12-11 Fri>
+:LOGBOOK:
+- Rescheduled from "[2026-12-15 Tue]" on [2026-12-08 Tue 13:38]
+:END:
+:PROPERTIES:
+:RESULT:hint
+:TIME:     30m
+:FELT:2
+:END:
+[[file:cf/magic_ship.org][notes]] | [[file:cf/magic_ship.cpp][code]]
